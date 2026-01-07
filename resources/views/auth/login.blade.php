@@ -5,82 +5,74 @@
 @section('styles')
 <style>
     body {
-        background: linear-gradient(135deg, var(--light) 0%, var(--primary) 100%);
+        background: linear-gradient(135deg, #9ECAD6, #748DAE);
         min-height: 100vh;
         display: flex;
         align-items: center;
         justify-content: center;
+        margin: 0;
         padding: 2rem;
     }
 
-    .login-container {
-        background: white;
-        border-radius: 30px;
-        box-shadow: 0 20px 60px rgba(0,0,0,0.15);
-        overflow: hidden;
-        max-width: 1000px;
-        width: 100%;
+    .login-wrapper {
         display: grid;
         grid-template-columns: 1fr 1fr;
+        background: white;
+        border-radius: 30px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        max-width: 1000px;
+        width: 100%;
     }
 
     .login-left {
-        background: linear-gradient(135deg, var(--secondary), var(--primary));
-        padding: 3rem;
+        background: linear-gradient(135deg, #9ECAD6, #748DAE);
         color: white;
+        padding: 3rem;
         display: flex;
         flex-direction: column;
         justify-content: center;
-        position: relative;
-        overflow: hidden;
     }
 
-    .login-left::before {
-        content: '';
-        position: absolute;
-        width: 300px;
-        height: 300px;
-        background: rgba(255,255,255,0.1);
-        border-radius: 50%;
-        top: -150px;
-        right: -150px;
+    .login-logo {
+        font-size: 3rem;
+        margin-bottom: 1rem;
     }
 
-    .logo-section {
-        margin-bottom: 2rem;
-        z-index: 1;
-    }
-
-    .logo-section h1 {
+    .login-brand {
         font-size: 2.5rem;
-        margin-bottom: 0.5rem;
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
+        font-weight: 800;
+        margin-bottom: 1rem;
     }
 
-    .features-list {
+    .login-tagline {
+        font-size: 1.1rem;
+        margin-bottom: 2rem;
+        opacity: 0.95;
+    }
+
+    .feature-list {
         list-style: none;
-        margin-top: 2rem;
-        z-index: 1;
+        padding: 0;
     }
 
-    .features-list li {
-        padding: 0.75rem 0;
+    .feature-item {
         display: flex;
         align-items: center;
-        gap: 0.75rem;
+        gap: 1rem;
+        margin-bottom: 1rem;
+        font-size: 1rem;
     }
 
-    .features-list li::before {
-        content: '✓';
+    .feature-icon {
+        width: 40px;
+        height: 40px;
         background: rgba(255,255,255,0.2);
-        width: 30px;
-        height: 30px;
         border-radius: 50%;
         display: flex;
         align-items: center;
         justify-content: center;
+        font-size: 1.2rem;
     }
 
     .login-right {
@@ -90,47 +82,78 @@
         justify-content: center;
     }
 
-    .login-header h2 {
+    .login-header {
+        margin-bottom: 2rem;
+    }
+
+    .login-title {
         font-size: 2rem;
-        color: var(--dark);
+        font-weight: 800;
         margin-bottom: 0.5rem;
+        color: #2C3E50;
     }
 
-    .role-selector {
+    .login-subtitle {
+        color: #666;
+    }
+
+    .role-tabs {
         display: flex;
-        gap: 1rem;
-        margin: 2rem 0;
-        background: #f8f9fa;
+        gap: 0.5rem;
+        margin-bottom: 2rem;
+        background: #F8F9FA;
         padding: 0.5rem;
-        border-radius: 15px;
+        border-radius: 12px;
     }
 
-    .role-btn {
+    .role-tab {
         flex: 1;
         padding: 0.75rem;
         border: none;
         background: transparent;
-        border-radius: 10px;
+        border-radius: 8px;
         cursor: pointer;
         font-weight: 600;
-        color: #666;
         transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
     }
 
-    .role-btn.active {
+    .role-tab.active {
         background: white;
-        color: var(--primary);
-        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        color: #9ECAD6;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .alert {
+        padding: 1rem;
+        border-radius: 12px;
+        margin-bottom: 1.5rem;
+    }
+
+    .alert-error {
+        background: #FEE2E2;
+        color: #991B1B;
+        border: 2px solid #EF4444;
+    }
+
+    .alert-success {
+        background: #D1FAE5;
+        color: #065F46;
+        border: 2px solid #10B981;
     }
 
     .form-group {
         margin-bottom: 1.5rem;
     }
 
-    .form-group label {
+    .form-label {
         display: block;
         margin-bottom: 0.5rem;
-        font-weight: 500;
+        font-weight: 600;
+        color: #333;
     }
 
     .input-wrapper {
@@ -143,11 +166,12 @@
         top: 50%;
         transform: translateY(-50%);
         font-size: 1.2rem;
+        color: #999;
     }
 
     .form-control {
         width: 100%;
-        padding: 0.875rem 1rem 0.875rem 3rem;
+        padding: 1rem 1rem 1rem 3rem;
         border: 2px solid #e0e0e0;
         border-radius: 12px;
         font-size: 1rem;
@@ -156,83 +180,93 @@
 
     .form-control:focus {
         outline: none;
-        border-color: var(--primary);
+        border-color: #9ECAD6;
         box-shadow: 0 0 0 4px rgba(158, 202, 214, 0.1);
     }
 
-    .form-footer {
+    .password-toggle {
+        position: absolute;
+        right: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 1.2rem;
+        color: #999;
+    }
+
+    .remember-wrapper {
         display: flex;
-        justify-content: space-between;
         align-items: center;
+        gap: 0.5rem;
         margin-bottom: 1.5rem;
     }
 
     .btn-login {
         width: 100%;
-        padding: 1rem;
-        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        padding: 1.2rem;
+        background: linear-gradient(135deg, #9ECAD6, #748DAE);
         color: white;
         border: none;
         border-radius: 12px;
+        font-weight: 700;
         font-size: 1.1rem;
-        font-weight: 600;
         cursor: pointer;
         transition: all 0.3s;
     }
 
-    .btn-login:hover:not(:disabled) {
+    .btn-login:hover {
         transform: translateY(-2px);
-        box-shadow: 0 8px 25px rgba(158, 202, 214, 0.4);
+        box-shadow: 0 8px 20px rgba(158, 202, 214, 0.4);
     }
 
     .btn-login:disabled {
-        opacity: 0.6;
+        opacity: 0.5;
         cursor: not-allowed;
+        transform: none;
     }
 
-    .alert {
-        padding: 1rem;
-        border-radius: 12px;
-        margin-bottom: 1.5rem;
-        display: none;
+    .divider {
+        text-align: center;
+        margin: 1.5rem 0;
+        color: #999;
+        position: relative;
     }
 
-    .alert.show {
-        display: block;
+    .divider::before,
+    .divider::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        width: 40%;
+        height: 1px;
+        background: #e0e0e0;
     }
 
-    .alert-error {
-        background: #fee;
-        color: #c33;
-        border: 1px solid #fcc;
+    .divider::before { left: 0; }
+    .divider::after { right: 0; }
+
+    .signup-link {
+        text-align: center;
+        margin-top: 1.5rem;
     }
 
-    .alert-success {
-        background: #efe;
-        color: #3c3;
-        border: 1px solid #cfc;
+    .signup-link a {
+        color: #748DAE;
+        font-weight: 600;
+        text-decoration: none;
     }
 
-    .spinner {
-        display: none;
-        width: 20px;
-        height: 20px;
-        border: 3px solid rgba(255,255,255,0.3);
-        border-top-color: white;
-        border-radius: 50%;
-        animation: spin 0.8s linear infinite;
-        margin: 0 auto;
+    .signup-link a:hover {
+        text-decoration: underline;
     }
 
-    @keyframes spin {
-        to { transform: rotate(360deg); }
-    }
-
-    @media (max-width: 768px) {
-        .login-container {
+    @media (max-width: 968px) {
+        .login-wrapper {
             grid-template-columns: 1fr;
         }
-        .features-list {
+        .login-left {
             display: none;
         }
     }
@@ -240,73 +274,111 @@
 @endsection
 
 @section('content')
-<div class="login-container">
+<div class="login-wrapper">
+    <!-- Left Panel -->
     <div class="login-left">
-        <div class="logo-section">
-            <h1>🛍️ DistroZone</h1>
-            <p>Premium Distro T-Shirts Collection</p>
-        </div>
-        <ul class="features-list">
-            <li>100% Original Products</li>
-            <li>Fast & Secure Shipping</li>
-            <li>Easy Payment Methods</li>
-            <li>24/7 Customer Support</li>
+        <div class="login-logo">🛍️</div>
+        <div class="login-brand">DistroZone</div>
+        <div class="login-tagline">Premium Distro T-Shirts Collection</div>
+        
+        <ul class="feature-list">
+            <li class="feature-item">
+                <div class="feature-icon">✓</div>
+                <span>100% Original Products</span>
+            </li>
+            <li class="feature-item">
+                <div class="feature-icon">✓</div>
+                <span>Fast & Secure Shipping</span>
+            </li>
+            <li class="feature-item">
+                <div class="feature-icon">✓</div>
+                <span>Easy Payment Methods</span>
+            </li>
+            <li class="feature-item">
+                <div class="feature-icon">✓</div>
+                <span>24/7 Customer Support</span>
+            </li>
         </ul>
     </div>
 
+    <!-- Right Panel -->
     <div class="login-right">
         <div class="login-header">
-            <h2>Welcome Back!</h2>
-            <p style="color: #666;">Login to your account</p>
+            <h1 class="login-title">Welcome Back!</h1>
+            <p class="login-subtitle">Login to your account</p>
         </div>
 
-        <div class="role-selector">
-            <button class="role-btn active" data-role="customer">
-                👤 Customer
+        <!-- Role Selection -->
+        <div class="role-tabs">
+            <button type="button" class="role-tab active" data-role="customer" onclick="selectRole('customer')">
+                <span>👤</span> Customer
             </button>
-            <button class="role-btn" data-role="karyawan">
-                👔 Staff
+            <button type="button" class="role-tab" data-role="karyawan" onclick="selectRole('karyawan')">
+                <span>💼</span> Staff
             </button>
-            <button class="role-btn" data-role="admin">
-                👑 Admin
+            <button type="button" class="role-tab" data-role="admin" onclick="selectRole('admin')">
+                <span>👑</span> Admin
             </button>
         </div>
 
-        <div class="alert alert-error" id="alertBox"></div>
+        <!-- Error/Success Messages -->
+        @if($errors->any())
+        <div class="alert alert-error">
+            {{ $errors->first() }}
+        </div>
+        @endif
 
-        <form id="loginForm">
+        @if(session('success'))
+        <div class="alert alert-success">
+            {{ session('success') }}
+        </div>
+        @endif
+
+        <!-- Login Form -->
+        <form method="POST" action="{{ route('login.post') }}" id="loginForm">
             @csrf
+            
+            <input type="hidden" name="role" id="roleInput" value="customer">
+
             <div class="form-group">
-                <label>Username</label>
+                <label class="form-label">Username</label>
                 <div class="input-wrapper">
                     <span class="input-icon">👤</span>
-                    <input type="text" name="username" class="form-control" placeholder="Enter your username" required>
+                    <input type="text" name="username" class="form-control" 
+                           placeholder="Enter your username" 
+                           value="{{ old('username') }}" 
+                           required autofocus>
                 </div>
             </div>
 
             <div class="form-group">
-                <label>Password</label>
+                <label class="form-label">Password</label>
                 <div class="input-wrapper">
                     <span class="input-icon">🔒</span>
-                    <input type="password" name="password" class="form-control" placeholder="Enter your password" required>
+                    <input type="password" name="password" class="form-control" 
+                           id="passwordInput"
+                           placeholder="Enter your password" 
+                           required>
+                    <button type="button" class="password-toggle" onclick="togglePassword()">
+                        <span id="toggleIcon">👁️</span>
+                    </button>
                 </div>
             </div>
 
-            <div class="form-footer">
-                <label style="display: flex; align-items: center; gap: 0.5rem;">
-                    <input type="checkbox" name="remember">
-                    <span>Remember me</span>
-                </label>
+            <div class="remember-wrapper">
+                <input type="checkbox" name="remember" id="remember">
+                <label for="remember">Remember me</label>
             </div>
 
-            <button type="submit" class="btn-login">
-                <span id="btnText">Login</span>
-                <div class="spinner" id="spinner"></div>
+            <button type="submit" class="btn-login" id="loginBtn">
+                Login
             </button>
         </form>
 
-        <div style="text-align: center; margin-top: 1.5rem; color: #666;">
-            Don't have an account? <a href="{{ route('register') }}" style="color: var(--primary); font-weight: 600;">Sign up now</a>
+        <div class="divider">or</div>
+
+        <div class="signup-link">
+            Don't have an account? <a href="{{ route('register') }}">Sign up now</a>
         </div>
     </div>
 </div>
@@ -316,100 +388,34 @@
 <script>
     let selectedRole = 'customer';
 
-    // Role Selector
-    document.querySelectorAll('.role-btn').forEach(btn => {
-        btn.addEventListener('click', function() {
-            document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
-            this.classList.add('active');
-            selectedRole = this.dataset.role;
-            hideAlert();
+    function selectRole(role) {
+        selectedRole = role;
+        document.getElementById('roleInput').value = role;
+        
+        // Update active tab
+        document.querySelectorAll('.role-tab').forEach(tab => {
+            tab.classList.remove('active');
         });
-    });
-
-    // Login Form
-    document.getElementById('loginForm').addEventListener('submit', async function(e) {
-        e.preventDefault();
-        
-        const formData = new FormData(this);
-        const credentials = {
-            username: formData.get('username'),
-            password: formData.get('password')
-        };
-        
-        const btnLogin = document.querySelector('.btn-login');
-        const btnText = document.getElementById('btnText');
-        const spinner = document.getElementById('spinner');
-        
-        btnLogin.disabled = true;
-        btnText.style.display = 'none';
-        spinner.style.display = 'block';
-        hideAlert();
-
-        try {
-            let endpoint = selectedRole === 'customer' 
-                ? '/auth/customer/login' 
-                : '/auth/login';
-
-            const response = await fetch(window.API_BASE_URL + endpoint, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                },
-                body: JSON.stringify(credentials)
-            });
-
-            const data = await response.json();
-
-            if (response.ok && data.success) {
-                localStorage.setItem('token', data.data.token);
-                localStorage.setItem('user', JSON.stringify(data.data.user));
-                localStorage.setItem('role', selectedRole);
-
-                showAlert('Login successful! Redirecting...', 'success');
-
-                setTimeout(() => {
-                    if (selectedRole === 'customer') {
-                        window.location.href = '{{ route("customer.dashboard") }}';
-                    } else if (data.data.user.role === 'admin') {
-                        window.location.href = '{{ route("admin.dashboard") }}';
-                    } else {
-                        window.location.href = '{{ route("kasir.dashboard") }}';
-                    }
-                }, 1000);
-            } else {
-                showAlert(data.message || 'Login failed!', 'error');
-            }
-        } catch (error) {
-            console.error('Login error:', error);
-            showAlert('Connection error. Please try again.', 'error');
-        } finally {
-            btnLogin.disabled = false;
-            btnText.style.display = 'block';
-            spinner.style.display = 'none';
-        }
-    });
-
-    function showAlert(message, type) {
-        const alertBox = document.getElementById('alertBox');
-        alertBox.textContent = message;
-        alertBox.className = `alert alert-${type} show`;
+        document.querySelector(`[data-role="${role}"]`).classList.add('active');
     }
 
-    function hideAlert() {
-        document.getElementById('alertBox').classList.remove('show');
-    }
-
-    // Check if already logged in
-    if (localStorage.getItem('token')) {
-        const role = localStorage.getItem('role');
-        if (role === 'customer') {
-            window.location.href = '{{ route("customer.dashboard") }}';
-        } else if (role === 'admin') {
-            window.location.href = '{{ route("admin.dashboard") }}';
+    function togglePassword() {
+        const input = document.getElementById('passwordInput');
+        const icon = document.getElementById('toggleIcon');
+        
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.textContent = '🙈';
         } else {
-            window.location.href = '{{ route("kasir.dashboard") }}';
+            input.type = 'password';
+            icon.textContent = '👁️';
         }
     }
+
+    document.getElementById('loginForm').addEventListener('submit', function() {
+        const btn = document.getElementById('loginBtn');
+        btn.disabled = true;
+        btn.textContent = 'Logging in...';
+    });
 </script>
 @endsection
